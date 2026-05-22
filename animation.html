@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>misa — bloom</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/flowers.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+  <style>
+    /* Specific overrides to show the flower animation front and center */
+    .bloom-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 80vh; /* Taller area for natural lily growth */
+      position: relative;
+      margin-top: 2vh;
+      margin-bottom: 2vh;
+      overflow: visible; /* Crucial: ensures the tall center lily head is fully visible! */
+      background: transparent;
+      border: none;
+    }
+    
+    .bloom-container .flowers {
+      transform: scale(0.85) translateY(2vmin); /* Sits organically at the bottom */
+      opacity: 0.9;
+      pointer-events: auto;
+      overflow: visible;
+    }
+
+    /* Gift overlay and interactive bloom state styles */
+    .gift-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      background: transparent; /* Seamlessly transparent, no box container */
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+      backdrop-filter: none;
+    }
+
+    .gift-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gift-btn {
+      background: rgba(12, 12, 12, 0.65);
+      border: 1px solid rgba(184, 176, 168, 0.25);
+      color: var(--text);
+      padding: 0.9rem 2.2rem;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.6s ease;
+      outline: none;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(184, 176, 168, 0.04);
+      backdrop-filter: blur(4px); /* Premium internal blur only */
+    }
+
+    .gift-btn:hover {
+      border-color: rgba(184, 176, 168, 0.7);
+      background: rgba(12, 12, 12, 0.85);
+      letter-spacing: 0.1em;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(184, 176, 168, 0.12);
+    }
+
+    .birthday-text {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: clamp(1.6rem, 5vw, 2.6rem);
+      font-style: italic;
+      letter-spacing: 0.12em;
+      color: var(--text);
+      opacity: 0;
+      transition: opacity 2.5s ease 1s; /* Smooth slow fade-in 1 second after trigger */
+      text-align: center;
+      z-index: 5;
+      width: 100%;
+      text-shadow: 0 0 20px rgba(184, 176, 168, 0.2);
+    }
+
+    .birthday-text.visible {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body class="not-loaded">
+<div class="night"></div>
+
+<nav class="nav">
+  <a href="index.html">home</a>
+  <a href="misa.html">misa</a>
+  <a href="panther.html">panther</a>
+  <a href="flowers.html">flowers</a>
+  <a href="animation.html" class="active">bloom</a>
+</nav>
+
+<div class="content">
+  <div class="page-header">
+    <h1>bloom</h1>
+    <p>watching something beautiful grow in the dark</p>
+  </div>
+
+  <div class="bloom-container">
+    <!-- Overlay covering the flower panel until interaction -->
+    <div class="gift-overlay" id="gift-overlay">
+      <button class="gift-btn" id="gift-btn">i have something for you</button>
+    </div>
+
+    <!-- Hidden happy birthday text that fades in while blooming -->
+    <div class="birthday-text" id="birthday-text">happy birthday</div>
+
+    <div class="flowers">
+      <!-- Swaying Gothic Grass Bed (Back Layers) -->
+      <div class="long-g long-g--1">
+        <div class="leaf leaf--0"></div>
+        <div class="leaf leaf--1"></div>
+        <div class="leaf leaf--2"></div>
+        <div class="leaf leaf--3"></div>
+      </div>
+      <div class="long-g long-g--2">
+        <div class="leaf leaf--0"></div>
+        <div class="leaf leaf--1"></div>
+        <div class="leaf leaf--2"></div>
+        <div class="leaf leaf--3"></div>
+      </div>
+      <div class="long-g long-g--4">
+        <div class="leaf leaf--0"></div>
+        <div class="leaf leaf--1"></div>
+        <div class="leaf leaf--2"></div>
+        <div class="leaf leaf--3"></div>
+      </div>
+      <div class="long-g long-g--5">
+        <div class="leaf leaf--0"></div>
+        <div class="leaf leaf--1"></div>
+        <div class="leaf leaf--2"></div>
+        <div class="leaf leaf--3"></div>
+      </div>
+
+      <!-- Lily 1 (Center, Main) -->
+      <div class="flower flower--1">
+        <div class="flower__leafs flower__leafs--1">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--3"></div>
+          <div class="flower__light flower__light--4"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+          <div class="flower__line__leaf flower__line__leaf--4"></div>
+        </div>
+      </div>
+
+      <!-- Lily 2 (Right-Tilt) -->
+      <div class="flower flower--2">
+        <div class="flower__leafs flower__leafs--2">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--6"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+        </div>
+      </div>
+
+      <!-- Lily 3 (Left-Tilt) -->
+      <div class="flower flower--3">
+        <div class="flower__leafs flower__leafs--3">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--7"></div>
+          <div class="flower__light flower__light--8"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+          <div class="flower__line__leaf flower__line__leaf--3"></div>
+        </div>
+      </div>
+
+      <!-- Lily 4 (Far Left Accent) -->
+      <div class="flower flower--4">
+        <div class="flower__leafs flower__leafs--4">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--3"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+        </div>
+      </div>
+
+      <!-- Lily 5 (Far Right Accent) -->
+      <div class="flower flower--5">
+        <div class="flower__leafs flower__leafs--5">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--2"></div>
+          <div class="flower__light flower__light--4"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+        </div>
+      </div>
+
+      <!-- Lily 6 (Outer Left Accent) [NEW] -->
+      <div class="flower flower--6">
+        <div class="flower__leafs flower__leafs--6">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--5"></div>
+          <div class="flower__light flower__light--7"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+        </div>
+      </div>
+
+      <!-- Lily 7 (Outer Right Accent) [NEW] -->
+      <div class="flower flower--7">
+        <div class="flower__leafs flower__leafs--7">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--6"></div>
+          <div class="flower__light flower__light--8"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+        </div>
+      </div>
+
+      <!-- Swaying Gothic Grass Bed (Middle Layer, in front of back lilies but behind foreground lily) -->
+      <div class="long-g long-g--3">
+        <div class="leaf leaf--0"></div>
+        <div class="leaf leaf--1"></div>
+        <div class="leaf leaf--2"></div>
+        <div class="leaf leaf--3"></div>
+      </div>
+
+      <!-- Lily 8 (Foreground Center Accent) [NEW] -->
+      <div class="flower flower--8">
+        <div class="flower__leafs flower__leafs--8">
+          <div class="flower__leaf flower__leaf--1"></div>
+          <div class="flower__leaf flower__leaf--2"></div>
+          <div class="flower__leaf flower__leaf--3"></div>
+          <div class="flower__leaf flower__leaf--4"></div>
+          <div class="flower__leaf flower__leaf--5"></div>
+          <div class="flower__leaf flower__leaf--6"></div>
+          <div class="flower__white-circle"></div>
+          <div class="flower__light flower__light--1"></div>
+          <div class="flower__light flower__light--2"></div>
+        </div>
+        <div class="flower__line">
+          <div class="flower__line__leaf flower__line__leaf--1"></div>
+          <div class="flower__line__leaf flower__line__leaf--2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="photos" style="display: block;">
+    <div class="note" style="opacity: 1; transform: none;">
+      <p><!-- PLACEHOLDER -->
+        i coded these flowers to grow and bloom forever. a small, quiet magic just for you.
+      </p>
+      <span class="dash">—</span>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p>yours. in every quiet bloom.</p>
+  </div>
+</div>
+
+<script>
+  // Page-specific quiet interactive bloom logic
+  const giftBtn = document.getElementById('gift-btn');
+  const giftOverlay = document.getElementById('gift-overlay');
+  const birthdayText = document.getElementById('birthday-text');
+
+  giftBtn.addEventListener('click', () => {
+    // Fade out the interactive prompt overlay
+    giftOverlay.classList.add('hidden');
+    
+    // Trigger the flower bloom CSS animation classes
+    setTimeout(() => {
+      document.body.classList.remove('not-loaded');
+    }, 150);
+
+    // Make the quiet gothic happy birthday message fade in gracefully
+    birthdayText.classList.add('visible');
+  });
+
+  // Small standard scroll reveal observer for pages notes
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.note').forEach(el => observer.observe(el));
+</script>
+<script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+/* ══════════════════════════════════════════════
+   FOR MISA 🖤 — Dark Romance Gothic Stylesheet
+   ══════════════════════════════════════════════ */
+@import url('flower-styles.css');
+
+*,*::after,*::before{padding:0;margin:0;box-sizing:border-box;}
+:root{
+  --dark-color:#0a0a0a;
+  --bg-deep:#0d0810;
+  --purple-dark:#1a0a20;
+  --purple-mid:#2d1040;
+  --crimson:#8b0032;
+  --crimson-light:#b83260;
+  --mauve:#9a7089;
+  --dusty-rose:#c4a0b0;
+  --silver:#c0bfc0;
+  --pale-gold:#c9b87c;
+  --font-display:'Cinzel Decorative', serif;
+  --font-heading:'Cinzel', serif;
+  --font-body:'EB Garamond', serif;
+  --font-accent:'MedievalSharp', cursive;
+}
+html{scroll-behavior:smooth;}
+body{
+  background-color:var(--bg-deep);
+  color:var(--dusty-rose);
+  font-family:var(--font-body);
+  font-size:18px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* ═══ AMBIENT FLOATING ELEMENTS ═══ */
+#ambient-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;}
+.ambient-petal,.ambient-bat,.ambient-star{position:absolute;pointer-events:none;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:forwards;}
+.ambient-petal{width:12px;height:10px;background:radial-gradient(ellipse,var(--crimson),transparent);border-radius:50% 0 50% 50%;opacity:0.6;filter:blur(0.5px);}
+.ambient-bat{font-size:14px;opacity:0.3;filter:drop-shadow(0 0 3px rgba(100,0,50,0.4));}
+.ambient-star{width:3px;height:3px;background:var(--pale-gold);border-radius:50%;opacity:0;animation:twinkle 3s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.1;transform:scale(0.8)}50%{opacity:0.7;transform:scale(1.2)}}
+
+/* ═══ SECTION SHARED ═══ */
+.section-ornament{text-align:center;font-size:1.4rem;letter-spacing:0.5em;color:var(--mauve);opacity:0.6;padding-top:5rem;margin-bottom:1rem;}
+.section-title{text-align:center;font-family:var(--font-display);font-size:clamp(1.8rem,5vw,3rem);color:var(--dusty-rose);text-shadow:0 0 30px rgba(139,0,50,0.3);letter-spacing:0.1em;margin-bottom:0.5rem;}
+.section-subtitle{text-align:center;font-family:var(--font-body);font-style:italic;font-size:1.05rem;color:var(--mauve);opacity:0.7;margin-bottom:3rem;letter-spacing:0.05em;}
+
+/* ═══ HERO SECTION ═══ */
+.hero-section{position:relative;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;perspective:1000px;background-color:var(--dark-color);}
+.night{position:fixed;left:50%;top:0;transform:translateX(-50%);width:100%;height:100%;filter:blur(0.1vmin);background-image:radial-gradient(ellipse at top,transparent 0%,var(--dark-color)),radial-gradient(ellipse at bottom,var(--dark-color),rgba(80,20,60,0.15)),repeating-linear-gradient(220deg,#000 0px,#000 19px,transparent 19px,transparent 22px),repeating-linear-gradient(189deg,#000 0px,#000 19px,transparent 19px,transparent 22px),repeating-linear-gradient(148deg,#000 0px,#000 19px,transparent 19px,transparent 22px),linear-gradient(90deg,rgb(30,5,20),rgb(15,5,15));}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,0.7) 100%);z-index:5;pointer-events:none;}
+.hero-content{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:10;text-align:center;padding:2rem;}
+.hero-subtitle{font-family:var(--font-body);font-style:italic;font-size:clamp(0.9rem,2.5vw,1.2rem);color:var(--mauve);letter-spacing:0.3em;opacity:0;animation:fadeInUp 2s 1s ease forwards;text-transform:lowercase;}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.5rem,8vw,5.5rem);color:#fff;text-shadow:0 0 60px rgba(139,0,50,0.5),0 0 120px rgba(80,20,80,0.3);letter-spacing:0.08em;margin:0.5rem 0;opacity:0;animation:fadeInUp 2s 1.8s ease forwards;}
+.hero-tagline{font-family:var(--font-accent);font-size:clamp(1rem,3vw,1.5rem);color:var(--crimson-light);letter-spacing:0.2em;opacity:0;animation:fadeInUp 2s 2.6s ease forwards;}
+.scroll-indicator{margin-top:3rem;opacity:0;animation:fadeInUp 2s 3.5s ease forwards;}
+.scroll-indicator span{display:inline-block;font-size:1.5rem;color:var(--mauve);animation:bounce 2s ease-in-out infinite;opacity:0.5;}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* ═══ GALLERY SECTION ═══ */
+.gallery-section{position:relative;z-index:10;background:linear-gradient(180deg,var(--dark-color),var(--bg-deep) 10%,var(--bg-deep) 90%,var(--purple-dark));padding-bottom:5rem;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;max-width:1100px;margin:0 auto;padding:0 1.5rem;}
+.gallery-item{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:1;transition:transform 0.5s ease,box-shadow 0.5s ease;}
+.gallery-item--large{grid-column:span 2;grid-row:span 2;}
+.gallery-item:hover{transform:scale(1.02);box-shadow:0 0 40px rgba(139,0,50,0.3);}
+.gallery-frame{position:relative;width:100%;height:100%;overflow:hidden;border:1px solid rgba(139,0,50,0.2);border-radius:4px;}
+.gallery-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(0.7) contrast(1.1) brightness(0.85);transition:all 0.6s ease;}
+.gallery-item:hover .gallery-frame img{filter:saturate(0.9) contrast(1.05) brightness(0.95);transform:scale(1.05);}
+.gallery-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.6));pointer-events:none;}
+.film-grain{position:absolute;inset:0;opacity:0.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ═══ LOVE LETTER / JOURNAL SECTION ═══ */
+.letter-section{position:relative;z-index:10;background:linear-gradient(180deg,var(--purple-dark),var(--bg-deep) 15%,var(--bg-deep) 85%,var(--purple-dark));padding-bottom:5rem;}
+.journal-pages{max-width:800px;margin:0 auto;padding:0 1.5rem;display:flex;flex-direction:column;gap:2.5rem;}
+.journal-page{position:relative;background:linear-gradient(135deg,rgba(25,15,20,0.95),rgba(35,20,30,0.9));border:1px solid rgba(139,0,50,0.15);border-radius:2px;padding:2.5rem 2rem;overflow:hidden;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.journal-page:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,0,0,0.4),0 0 20px rgba(139,0,50,0.1);}
+.journal-page--left{transform:rotate(-0.5deg);}
+.journal-page--right{transform:rotate(0.5deg);}
+.journal-page--center{transform:rotate(0deg);border-color:rgba(139,0,50,0.3);background:linear-gradient(135deg,rgba(30,10,25,0.98),rgba(40,15,35,0.95));}
+.page-tear{position:absolute;top:0;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(139,0,50,0.1) 8px,rgba(139,0,50,0.1) 10px);}
+.page-content{position:relative;z-index:2;}
+.page-number{display:block;font-family:var(--font-display);font-size:1.5rem;color:var(--crimson);opacity:0.6;margin-bottom:0.8rem;}
+.page-content p{font-family:var(--font-body);font-size:1.1rem;line-height:1.9;color:var(--dusty-rose);font-style:italic;}
+.page-content em{color:var(--crimson-light);font-style:normal;text-decoration:underline;text-decoration-color:rgba(139,0,50,0.3);text-underline-offset:3px;}
+.page-stain{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:radial-gradient(circle,rgba(80,0,40,0.08),transparent 70%);border-radius:50%;pointer-events:none;}
+
+/* ═══ DATE / TOMBSTONE SECTION ═══ */
+.date-section{position:relative;z-index:10;background:linear-gradient(180deg,var(--purple-dark),var(--bg-deep) 20%,var(--bg-deep));padding-bottom:5rem;text-align:center;}
+.tombstone{max-width:360px;margin:0 auto;position:relative;}
+.tombstone-arch{width:100%;height:60px;background:linear-gradient(180deg,var(--purple-mid),rgba(25,10,20,0.95));border-radius:50% 50% 0 0;border:1px solid rgba(139,0,50,0.2);border-bottom:none;}
+.tombstone-body{background:linear-gradient(180deg,rgba(25,10,20,0.95),rgba(20,8,18,0.98));border-left:1px solid rgba(139,0,50,0.2);border-right:1px solid rgba(139,0,50,0.2);padding:1.5rem 2rem 2rem;position:relative;}
+.tombstone-ornament-top{font-size:1.2rem;letter-spacing:0.3em;color:var(--mauve);opacity:0.5;margin-bottom:1rem;}
+.tombstone-label{font-family:var(--font-body);font-style:italic;font-size:0.95rem;color:var(--mauve);opacity:0.7;margin-bottom:0.3rem;}
+.tombstone-date{font-family:var(--font-display);font-size:clamp(1.3rem,4vw,1.8rem);color:var(--dusty-rose);text-shadow:0 0 20px rgba(139,0,50,0.3);letter-spacing:0.08em;margin-bottom:1rem;}
+.tombstone-divider{width:60%;height:1px;background:linear-gradient(90deg,transparent,var(--crimson),transparent);margin:0 auto 1rem;opacity:0.4;}
+.tombstone-counter{font-family:var(--font-heading);font-size:clamp(1.1rem,3.5vw,1.5rem);color:var(--crimson-light);letter-spacing:0.05em;margin-bottom:0.3rem;}
+.tombstone-sub{font-family:var(--font-body);font-style:italic;font-size:0.9rem;color:var(--mauve);opacity:0.6;}
+.tombstone-ornament-bottom{font-size:1.5rem;margin-top:1rem;}
+.tombstone-base{width:110%;margin-left:-5%;height:20px;background:linear-gradient(180deg,rgba(30,12,25,0.95),rgba(15,5,12,0.9));border:1px solid rgba(139,0,50,0.15);border-top:2px solid rgba(139,0,50,0.2);border-radius:0 0 3px 3px;}
+
+/* ═══ FOOTER ═══ */
+.footer-section{position:relative;z-index:10;background:linear-gradient(180deg,var(--bg-deep),var(--dark-color));padding:5rem 2rem 3rem;text-align:center;}
+.footer-ornament{font-size:1rem;letter-spacing:0.5em;color:var(--mauve);opacity:0.4;margin-bottom:2rem;}
+.footer-quote{font-family:var(--font-display);font-size:clamp(1.2rem,4vw,2rem);color:var(--dusty-rose);text-shadow:0 0 30px rgba(139,0,50,0.2);letter-spacing:0.05em;margin-bottom:0.8rem;font-style:italic;}
+.footer-signature{font-family:var(--font-body);font-size:1rem;color:var(--mauve);opacity:0.6;margin-bottom:3rem;}
+.footer-bottom{border-top:1px solid rgba(139,0,50,0.1);padding-top:2rem;}
+.footer-bottom p{font-size:0.8rem;color:var(--mauve);opacity:0.3;letter-spacing:0.1em;line-height:2;}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:0.8rem;}
+  .gallery-item--large{grid-column:span 2;grid-row:span 1;aspect-ratio:16/9;}
+  .journal-page{padding:1.8rem 1.5rem;}
+  .tombstone{max-width:300px;}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:0.6rem;}
+  .gallery-item--large{grid-column:span 2;}
+  body{font-size:16px;}
+  .hero-title{letter-spacing:0.03em;}
+}
