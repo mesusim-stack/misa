@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>misa</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/flowers.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖤</text></svg>">
+</head>
+<body class="not-loaded">
+<div class="night"></div>
+
+<nav class="nav">
+  <a href="index.html" class="active">home</a>
+  <a href="misa.html">misa</a>
+  <a href="panther.html">panther</a>
+  <a href="flowers.html">flowers</a>
+  <a href="animation.html">bloom</a>
+</nav>
+
+<!-- flower background -->
+<div class="flower-bg" style="position:fixed;bottom:0;left:50%;transform:translateX(-50%) scale(0.6);opacity:0.12;z-index:0;pointer-events:none;filter:blur(0.5px) saturate(0.3);">
+  <div class="flowers">
+    <!-- Swaying Gothic Grass Bed (Back Layers) -->
+    <div class="long-g long-g--1">
+      <div class="leaf leaf--0"></div>
+      <div class="leaf leaf--1"></div>
+      <div class="leaf leaf--2"></div>
+      <div class="leaf leaf--3"></div>
+    </div>
+    <div class="long-g long-g--2">
+      <div class="leaf leaf--0"></div>
+      <div class="leaf leaf--1"></div>
+      <div class="leaf leaf--2"></div>
+      <div class="leaf leaf--3"></div>
+    </div>
+    <div class="long-g long-g--4">
+      <div class="leaf leaf--0"></div>
+      <div class="leaf leaf--1"></div>
+      <div class="leaf leaf--2"></div>
+      <div class="leaf leaf--3"></div>
+    </div>
+    <div class="long-g long-g--5">
+      <div class="leaf leaf--0"></div>
+      <div class="leaf leaf--1"></div>
+      <div class="leaf leaf--2"></div>
+      <div class="leaf leaf--3"></div>
+    </div>
+
+    <!-- Lily 1 (Center, Main) -->
+    <div class="flower flower--1">
+      <div class="flower__leafs flower__leafs--1">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--3"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+        <div class="flower__line__leaf flower__line__leaf--4"></div>
+      </div>
+    </div>
+
+    <!-- Lily 2 (Right-Tilt) -->
+    <div class="flower flower--2">
+      <div class="flower__leafs flower__leafs--2">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--6"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+      </div>
+    </div>
+
+    <!-- Lily 3 (Left-Tilt) -->
+    <div class="flower flower--3">
+      <div class="flower__leafs flower__leafs--3">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--7"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+        <div class="flower__line__leaf flower__line__leaf--3"></div>
+      </div>
+    </div>
+
+    <!-- Lily 4 (Far Left Accent) -->
+    <div class="flower flower--4">
+      <div class="flower__leafs flower__leafs--4">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--3"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- Lily 5 (Far Right Accent) -->
+    <div class="flower flower--5">
+      <div class="flower__leafs flower__leafs--5">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--2"></div>
+        <div class="flower__light flower__light--4"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- Lily 6 (Outer Left Accent) [NEW] -->
+    <div class="flower flower--6">
+      <div class="flower__leafs flower__leafs--6">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--5"></div>
+        <div class="flower__light flower__light--7"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- Lily 7 (Outer Right Accent) [NEW] -->
+    <div class="flower flower--7">
+      <div class="flower__leafs flower__leafs--7">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--6"></div>
+        <div class="flower__light flower__light--8"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+
+    <!-- Swaying Gothic Grass Bed (Middle Layer, in front of back lilies but behind foreground lily) -->
+    <div class="long-g long-g--3">
+      <div class="leaf leaf--0"></div>
+      <div class="leaf leaf--1"></div>
+      <div class="leaf leaf--2"></div>
+      <div class="leaf leaf--3"></div>
+    </div>
+
+    <!-- Lily 8 (Foreground Center Accent) [NEW] -->
+    <div class="flower flower--8">
+      <div class="flower__leafs flower__leafs--8">
+        <div class="flower__leaf flower__leaf--1"></div>
+        <div class="flower__leaf flower__leaf--2"></div>
+        <div class="flower__leaf flower__leaf--3"></div>
+        <div class="flower__leaf flower__leaf--4"></div>
+        <div class="flower__leaf flower__leaf--5"></div>
+        <div class="flower__leaf flower__leaf--6"></div>
+        <div class="flower__white-circle"></div>
+        <div class="flower__light flower__light--1"></div>
+        <div class="flower__light flower__light--2"></div>
+      </div>
+      <div class="flower__line">
+        <div class="flower__line__leaf flower__line__leaf--1"></div>
+        <div class="flower__line__leaf flower__line__leaf--2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+  <div class="page-header" style="padding:20vh 0 6vh;">
+    <h1>misa</h1>
+    <p>a quiet place i keep for you</p>
+  </div>
+
+  <div class="photos">
+    <div class="photo photo--wide"><img src="./images/misa1.png" alt="" loading="lazy"></div>
+    <div class="photo"><img src="./images/lily3.jpg" alt="" loading="lazy"></div>
+    <div class="photo"><img src="./images/misa3.png" alt="" loading="lazy"></div>
+
+    <div class="note">
+      <p>i keep coming back to this photo. you probably don't even remember when it was taken. but i do.</p>
+      <span class="dash">—</span>
+    </div>
+
+    <div class="photo"><img src="./images/misa4.png" alt="" loading="lazy"></div>
+    <div class="photo"><img src="./images/lily7.jpg" alt="" loading="lazy"></div>
+    <div class="photo photo--wide"><img src="./images/misa5.png" alt="" loading="lazy"></div>
+
+    <div class="note">
+      <p>the quiet is where i find you. every time.</p>
+      <span class="dash">—</span>
+    </div>
+  </div>
+
+  <div class="closing">
+    <p>yours. quietly, always.</p>
+  </div>
+</div>
+
+<script src="./js/script.js"></script>
+</body>
+</html>
